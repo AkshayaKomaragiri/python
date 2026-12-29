@@ -107,4 +107,29 @@ points = np.array([[5, 8],
                    [9, 4]])
 weights = np.array([2, 10])
 
-print(points * weights)
+#print(points * weights)
+
+n = 10000
+d = 128
+rng = np.random.default_rng(42)
+arr = rng.normal(loc=10.0, scale=5.0, size=(10_000, 128)).astype(np.float64)
+n_rows, n_cols = arr.shape
+
+#without broadcasting
+# for x in range(n_cols):
+#   mean = float(np.mean(arr[:,x]))
+#   sd = float(np.std(np.mean(arr[:,x])))
+#   for y in range(n_rows):
+#     arr[x,y] = arr[x,y] + mean / sd
+
+mean = arr.mean(axis=0)
+std = arr.std(axis=0)
+result = (arr-mean)/std
+print("result", result)
+print("NaN",np.isnan(result).any()) 
+
+arr = rng.normal(loc=10.0, scale=5.0, size=(10_000, 128)).astype(np.float64)
+k = 32
+Q = arr[:k]               # (32, 128)
+sim_block = Q @ arr.T
+  
